@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIBE | Luxury Cars</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;900&family=Noto+Sans+Armenian:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--ink:#16111f;--panel:#211a2e;--line:#352b48;
+--pearl:#f4f0fa;--mute:#a99dbd;--vio:#8a6bff;--amb:#ffb347;
+box-sizing:border-box;color-scheme:dark
+}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--ink);color:var(--pearl);font:400 16px/1.55 'Noto Sans Armenian',sans-serif}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+.disp{font-family:'Unbounded',sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;gap:16px;align-items:center;padding:12px 5vw;background:rgba(22,17,31,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-weight:900;font-size:24px;text-decoration:none;color:var(--pearl)}
+#q{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 18px}
+.cartbtn{background:var(--amb);color:#1d1305;border:0;border-radius:999px;padding:10px 18px;font-weight:600;cursor:pointer}
+.hero{padding:7vh 5vw 4vh;overflow:hidden}
+.hero h1{margin:0;font-weight:900;font-size:clamp(80px,26vw,340px);line-height:.85}
+.bars{display:flex;align-items:flex-end;gap:1.2%;height:60px;margin:24px 0}
+.bars i{flex:1;background:linear-gradient(var(--vio),var(--amb));border-radius:3px;height:100%;animation:eq 1.6s ease-in-out infinite alternate}
+@keyframes eq{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.bars i{animation:none;transform:scaleY(.55)}}
+.hero p{max-width:34ch;font-size:clamp(18px,2.4vw,26px);color:var(--mute)}
+.cta{display:inline-block;background:var(--vio);color:white;text-decoration:none;border-radius:999px;padding:12px 26px;font-weight:600}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding:20px 5vw;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.filters label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px}
+.filters select{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:150px}
+#count{margin-left:auto;color:var(--mute)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px;padding:28px 5vw 60px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.stage{position:relative;aspect-ratio:4/3;overflow:hidden;background:#2c2340;display:flex;align-items:center;justify-content:center}
+.stage img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 60%}
+.lux{position:absolute;top:12px;left:12px;z-index:2;background:var(--pearl);color:var(--ink);font:900 11px 'Unbounded';padding:4px 9px;border-radius:6px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h3{margin:0;font:600 18px 'Unbounded','Noto Sans Armenian',sans-serif}
+.spec{color:var(--mute);font-size:14px}
+.price{font:900 24px 'Unbounded',sans-serif;margin-top:auto}
+.btns{display:flex;gap:8px}
+.btns button{flex:1;border-radius:10px;padding:10px;cursor:pointer;font-weight:600}
+.add{background:transparent;border:1px solid var(--vio)}
+.buy{background:var(--vio);border:1px solid var(--vio);color:white}
+.add[disabled]{opacity:.55;cursor:default}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:60px 0}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--panel);border-left:1px solid var(--line);z-index:10;padding:20px;display:flex;flex-direction:column;gap:14px;transform:translateX(105%);transition:transform .25s}
+aside.open{transform:none}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row button{background:none;border:0;color:var(--amb);cursor:pointer}
+#items{flex:1;overflow:auto}
+.field{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+.field input{background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--pearl)}
+.x{align-self:flex-end;background:none;border:0;font-size:26px;cursor:pointer}
+.total{display:flex;justify-content:space-between;font:600 18px 'Unbounded',sans-serif}
+.msg{color:var(--amb);min-height:1.4em}
+footer{padding:30px 5vw;border-top:1px solid var(--line);color:var(--mute)}
+</style>
+</head>
+
+<body>
+<header>
+<a class="logo disp" href="#top">VIBE</a>
+<input id="q" type="search" placeholder="Փնտրել մակնիշ կամ մոդել…" aria-label="Որոնում">
+<button class="cartbtn" id="openCart">Զամբյուղ (<span id="n">0</span>)</button>
+</header>
+
+<section class="hero" id="top">
+<h1 class="disp">VIBE</h1>
+<div class="bars" aria-hidden="true"></div>
+<p>LUX դասի ավտոմեքենաներ՝ $100,000-ից սկսած։</p>
+<a class="cta" href="#grid">Դիտել հավաքածուն</a>
+</section>
+
+<section class="filters">
+<label>Մակնիշ<select id="brand"></select></label>
+<label>Թափք<select id="body">
+<option value="">Բոլորը</option>
+<option>Կուպե</option><option>Սեդան</option>
+<option>ՍՈՒՎ</option><option>Ռոդսթեր</option>
+</select></label>
+<label>Գինը<select id="pr">
+<option value="0-1e12">Բոլորը</option>
+<option value="100000-200000">$100,000 – $200,000</option>
+<option value="200000-500000">$200,000 – $500,000</option>
+<option value="500000-1000000">$500,000 – $1,000,000</option>
+<option value="1000000-1e12">$1,000,000-ից</option>
+</select></label>
+<label>Դասավորել<select id="sort">
+<option value="new">Նորերը առաջ</option>
+<option value="asc">Գինը՝ աճման կարգով</option>
+<option value="desc">Գինը՝ նվազման կարգով</option>
+</select></label>
+<span id="count"></span>
+</section>
+
+<main id="grid"></main>
+
+<footer>© 2026 VIBE. Բոլոր ավտոմեքենաները՝ $100,000-ից բարձր։</footer>
+
+<aside id="cart" aria-label="Զամբյուղ">
+<button class="x" id="closeCart">×</button>
+<h2 class="disp" style="margin:0;font-size:22px">Զամբյուղ</h2>
+<div id="items"></div>
+<div class="total"><span>Ընդհանուր</span><span id="sum">$0</span></div>
+<div class="field">Անուն<input id="name" autocomplete="name"></div>
+<div class="field">Հեռախոս<input id="tel" type="tel" autocomplete="tel"></div>
+<button class="cta" style="border:0;cursor:pointer" id="order">Հաստատել պատվերը</button>
+<div class="msg" id="msg" role="status"></div>
+</aside>
+
+<script>
+var CARS=[
+{id:1,b:"Mercedes-Benz",m:"E-Class Coupe (տյունինգ)",y:2016,km:38000,hp:585,e:"5.5 V8 TT",t:"Կուպե",p:108000,c:"#8d8d99"},
+{id:2,b:"BMW",m:"i7 xDrive60",y:2024,km:3000,hp:544,e:"Էլեկտրական",t:"Սեդան",p:158000,c:"#b9a96a"},
+{id:3,b:"Mercedes-AMG",m:"GT C",y:2018,km:24000,hp:550,e:"4.0 V8 TT",t:"Կուպե",p:118000,c:"#8d8d99"},
+{id:4,b:"Mercedes-Maybach",m:"S 680",y:2024,km:4000,hp:612,e:"6.0 V12 TT",t:"Սեդան",p:235000,c:"#4c5aa8"},
+{id:5,b:"Bentley",m:"Continental GT",y:2023,km:5000,hp:542,e:"4.0 V8 TT",t:"Կուպե",p:245000,c:"#2b2b33"},
+{id:6,b:"Rolls-Royce",m:"La Rose Noire Droptail",y:2023,km:100,hp:563,e:"6.75 V12 TT",t:"Ռոդսթեր",p:30000000,c:"#a01d24"},
+{id:7,b:"McLaren",m:"720S",y:2019,km:9000,hp:710,e:"4.0 V8 TT",t:"Կուպե",p:285000,c:"#2b2b33"},
+{id:8,b:"Mercedes-Maybach",m:"GLS 600",y:2023,km:8500,hp:557,e:"4.0 V8",t:"ՍՈՒՎ",p:198000,c:"#4c5aa8"},
+{id:9,b:"BMW",m:"i7 M70",y:2024,km:4000,hp:659,e:"Էլեկտրական",t:"Սեդան",p:175000,c:"#b9a96a"},
+{id:10,b:"Rolls-Royce",m:"Phantom",y:2023,km:6000,hp:563,e:"6.75 V12 TT",t:"Սեդան",p:520000,c:"#cfc8dc"},
+{id:11,b:"Range Rover",m:"Electric (նախատիպ)",y:2026,km:100,hp:550,e:"Էլեկտրական",t:"ՍՈՒՎ",p:190000,c:"#c9a97a"},
+{id:12,b:"Ferrari",m:"500 TRC (կլասիկ)",y:1957,km:38000,hp:190,e:"2.0 L4",t:"Ռոդսթեր",p:1450000,c:"#a01d24"},
+{id:13,b:"Mercedes-AMG",m:"E 53",y:2025,km:1200,hp:577,e:"3.0 R6 հիբրիդ",t:"Սեդան",p:112000,c:"#4c8a94"},
+{id:14,b:"Supercar",m:"Silver Concept",y:2024,km:0,hp:700,e:"4.0 V8",t:"Կուպե",p:320000,c:"#b9c0cc"},
+{id:15,b:"Rolls-Royce",m:"Boat Tail",y:2021,km:100,hp:563,e:"6.75 V12 TT",t:"Ռոդսթեր",p:28000000,c:"#d9a58a"},
+{id:16,b:"Lucid",m:"Air",y:2023,km:8000,hp:1111,e:"Էլեկտրական",t:"Սեդան",p:169000,c:"#e9e6ee"},
+{id:17,b:"Lexus",m:"RX 350h",y:2024,km:5000,hp:246,e:"2.5 հիբրիդ",t:"ՍՈՒՎ",p:105000,c:"#b8703f"},
+{id:18,b:"Range Rover",m:"Sport",y:2016,km:42000,hp:510,e:"5.0 V8 SC",t:"ՍՈՒՎ",p:120000,c:"#e8e8ee"},
+{id:19,b:"Peugeot",m:"Inception Concept",y:2023,km:0,hp:680,e:"Էլեկտրական",t:"Կուպե",p:150000,c:"#8fa5a8"}
+];
+
+// 19 մեքենաների լուսանկարների հղումներ
+var PHOTOS={
+1:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=900",
+2:"https://images.unsplash.com/photo-1555215695-3004980ad54e?w=900",
+3:"https://images.unsplash.com/photo-1617531653332-bd46c24f2068?w=900",
+4:"https://images.unsplash.com/photo-1563720223185-11003d516935?w=900",
+5:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900",
+6:"https://images.unsplash.com/photo-1631295868223-63265b40d9e4?w=900",
+7:"https://images.unsplash.com/photo-1621135802920-133df287f89c?w=900",
+8:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=900",
+9:"https://images.unsplash.com/photo-1555215695-3004980ad54e?w=900",
+10:"https://images.unsplash.com/photo-1563720223185-11003d516935?w=900",
+11:"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=900",
+12:"https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=900",
+13:"https://images.unsplash.com/photo-1617531653332-bd46c24f2068?w=900",
+14:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900",
+15:"https://images.unsplash.com/photo-1631295868223-63265b40d9e4?w=900",
+16:"https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=900",
+17:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=900",
+18:"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=900",
+19:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900"
+};
+
+var S={q:"",brand:"",body:"",lo:0,hi:1e12,sort:"new",cart:[]};
+var $=function(i){return document.getElementById(i)};
+var usd=function(n){return "$"+n.toLocaleString("en-US")};
+
+function carPlaceholder(c){
+return '<div style="font-size:50px">🚘</div>';
+}
+
+function render(){
+var q=S.q.trim().toLowerCase();
+var list=CARS.filter(function(c){
+return (!q||(c.b+" "+c.m).toLowerCase().indexOf(q)>-1)&&
+(!S.brand||c.b===S.brand)&&(!S.body||c.t===S.body)&&
+c.p>=S.lo&&c.p<S.hi;
+});
+list.sort(function(a,b){
+return S.sort==="asc"?a.p-b.p:S.sort==="desc"?b.p-a.p:b.y-a.y||b.p-a.p;
+});
+$("count").textContent="Գտնվել է՝ "+list.length;
+
+$("grid").innerHTML=list.length?list.map(function(c){
+var inC=S.cart.indexOf(c.id)>-1;
+return '<article class="card"><div class="stage">'+
+'<span class="lux">LUX</span>'+
+'<img src="'+PHOTOS[c.id]+'" alt="'+c.b+' '+c.m+'" loading="lazy" onerror="this.onerror=null;this.src=\'https://placehold.co/900x650/211a2e/f4f0fa?text=VIBE+LUX\'">'+
+'</div><div class="body"><h3>'+c.b+' '+c.m+'</h3>'+
+'<div class="spec">'+c.y+' թ., '+c.km.toLocaleString("en-US")+' կմ, '+c.hp+' ձ.ու., '+c.e+', '+c.t+'</div>'+
+'<div class="price">'+usd(c.p)+'</div>'+
+'<div class="btns"><button class="add" data-add="'+c.id+'"'+(inC?' disabled':'')+'>'+(inC?'Զամբյուղում է':'Ավելացնել զամբյուղ')+'</button>'+
+'<button class="buy" data-buy="'+c.id+'">Գնել</button></div></div></article>';
+}).join(""):'<div class="empty">Ոչինչ չգտնվեց։ Փոխեք որոնումը կամ ֆիլտրերը։</div>';
+}
+
+function renderCart(){
+var items=S.cart.map(function(id){return CARS.find(function(c){return c.id===id})});
+$("n").textContent=items.length;
+$("items").innerHTML=items.length?items.map(function(c){
+return '<div class="row"><span>'+c.b+' '+c.m+'<br><b>'+usd(c.p)+'</b></span><button data-rm="'+c.id+'">Հեռացնել</button></div>';
+}).join(""):'<p class="spec">Զամբյուղը դատարկ է։ Ընտրեք ավտոմեքենա հավաքածուից։</p>';
+$("sum").textContent=usd(items.reduce(function(s,c){return s+c.p},0));
+}
+
+function openCart(o){
+$("cart").classList.toggle("open",o);
+if(o)$("msg").textContent="";
+}
+
+function add(id){
+if(S.cart.indexOf(id)<0)S.cart.push(id);
+renderCart();render();
+}
+
+(function init(){
+var br=[];
+CARS.forEach(function(c){if(br.indexOf(c.b)<0)br.push(c.b)});
+br.sort();
+$("brand").innerHTML='<option value="">Բոլորը</option>'+br.map(function(b){return "<option>"+b+"</option>"}).join("");
+
+var bars=document.querySelector(".bars"),h="";
+for(var i=0;i<48;i++)h+='<i style="animation-delay:-'+(Math.random()*1.6).toFixed(2)+'s;animation-duration:'+(0.9+Math.random()*1.2).toFixed(2)+'s"></i>';
+bars.innerHTML=h;
+
+$("q").oninput=function(e){S.q=e.target.value;render()};
+$("brand").onchange=function(e){S.brand=e.target.value;render()};
+$("body").onchange=function(e){S.body=e.target.value;render()};
+$("sort").onchange=function(e){S.sort=e.target.value;render()};
+$("pr").onchange=function(e){
+var r=e.target.value.split("-");
+S.lo=+r[0];S.hi=+r[1];render();
+};
+
+$("openCart").onclick=function(){openCart(true)};
+$("closeCart").onclick=function(){openCart(false)};
+
+$("grid").onclick=function(e){
+var a=e.target.getAttribute("data-add");
+var b=e.target.getAttribute("data-buy");
+if(a)add(+a);
+if(b){add(+b);openCart(true)}
+};
+
+$("items").onclick=function(e){
+var r=e.target.getAttribute("data-rm");
+if(r){
+S.cart=S.cart.filter(function(i){return i!==+r});
+renderCart();render();
+}
+};
+
+$("order").onclick=function(){
+var nm=$("name").value.trim();
+var tl=$("tel").value.trim();
+var m=$("msg");
+if(!S.cart.length){m.textContent="Նախ ընտրեք ավտոմեքենա։";return}
+if(!nm||tl.replace(/\D/g,"").length<8){
+m.textContent="Լրացրեք անունը և ճիշտ հեռախոսահամար։";
+return;
+}
+m.textContent="Շնորհակալություն, "+nm+"։ Մենք կզանգահարենք ձեզ "+tl+" համարով։";
+S.cart=[];
+renderCart();render();
+};
+
+document.onkeydown=function(e){if(e.key==="Escape")openCart(false)};
+render();
+renderCart();
+})();
+</script>
+</body>
+</html>
